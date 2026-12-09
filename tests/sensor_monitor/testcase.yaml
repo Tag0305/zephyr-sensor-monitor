@@ -1,0 +1,10 @@
+tests:
+  sensor_monitor.emulated_adt7420:
+    tags:
+      - sensors
+      - emulation
+    platform_allow:
+      - native_sim
+      - native_sim/native/64
+    integration_platforms:
+      - native_sim/native/64

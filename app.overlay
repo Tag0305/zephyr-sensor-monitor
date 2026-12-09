@@ -1,0 +1,24 @@
+/*
+ * Attach an emulated ADT7420 temperature sensor to native_sim's
+ * emulated I2C controller (i2c0). Zephyr's real ADT7420 driver talks to it
+ * over I2C exactly as it would to the physical chip.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&i2c0 {
+	status = "okay";
+
+	temp_sensor: adt7420@48 {
+		compatible = "adi,adt7420";
+		reg = <0x48>;
+		op-mode = "one-shot";
+		set-resolution = <16>;
+	};
+};
+
+/ {
+	aliases {
+		temp-sensor = &temp_sensor;
+	};
+};

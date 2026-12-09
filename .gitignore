@@ -1,0 +1,6 @@
+build/
+build-*/
+twister-out*/
+*.log
+__pycache__/
+.vscode/

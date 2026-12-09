@@ -1,0 +1,17 @@
+# West manifest: pins the Zephyr version this app is built and tested against.
+# native_sim needs no vendor HALs, so only the Zephyr repository is fetched.
+
+manifest:
+  self:
+    path: zephyr-sensor-monitor
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.5.0
+      # Registers "west build", "west flash", etc. from the Zephyr tree
+      west-commands: scripts/west-commands.yml
